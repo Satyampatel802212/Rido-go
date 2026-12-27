@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Driver Matching &amp; Live Tracking — Rapido Go</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7e085e9e78e637ac===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#15803D',
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#A3FAEF',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9C573A',
+        'light-on-tertiary-container': '#FFE5DB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD9',
+        'light-surface-bright': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-surface-container-high': '#E5E9E7',
+        'light-surface-container-highest': '#E0E3E1',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#D9E5E2',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BDC9C6',
+        'light-inverse-surface': '#2D3130',
+        'light-inverse-on-surface': '#EEF1F0',
+        'light-inverse-primary': '#80D5CB',
+        'dark-primary': '#80D5CB',
+        'dark-on-primary': '#003733',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#A3FAEF',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#5B3800',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#9C573A',
+        'dark-on-tertiary-container': '#FFE5DB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E1',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#262B2A',
+        'dark-surface-container-highest': '#313635',
+        'dark-on-surface': '#E0E3E1',
+        'dark-surface-variant': '#3E4947',
+        'dark-on-surface-variant': '#BDC9C6',
+        'dark-outline': '#889391',
+        'dark-outline-variant': '#3E4947',
+        'dark-inverse-surface': '#E0E3E1',
+        'dark-inverse-on-surface': '#2D3130',
+        'dark-inverse-primary': '#006A63',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <main class="w-full max-w-[430px] mx-auto min-h-screen flex flex-col relative bg-light-surface">
+
+    <!-- Full-bleed Live Map Canvas -->
+    <section class="relative w-full h-[300px] overflow-hidden bg-light-surface-container">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAywSdkZ9G8-8E2aHvxJO54tJ6E8QLE5No15SAmI4OGhvGM0th_2jZUqIv4xkciVaQFpuGdFGXmUnK7KGW-0TFeevedHsEujfQ-fC1-rywKEdw6jg3nTJ6suEcqsTnqm4nZxLWhTvzeW3TEtV_zwModdM3VbrioQpPEksb3DvHvbo9ub3Dre7zE5UjH5NPBLWTBsPiHz7audvl8VagR3CQS6iNq4nrRvzXS93H-TH3nK9XjYChge7fB" alt="Live map showing captain approaching Indiranagar Metro pickup" class="w-full h-full object-cover" data-stitch-original-src="e7bdb9a9827c7c98===../../images/city_route_map.jpg">
+
+      <!-- Approach Route Polyline & Live Captain Marker -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 390 300" fill="none" aria-hidden="true">
+        <path d="M 118 112 C 148 124, 174 156, 206 168 C 232 178, 250 192, 272 204" stroke="#005C55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M 118 112 C 148 124, 174 156, 206 168 C 232 178, 250 192, 272 204" stroke="#A3FAEF" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"></path>
+        <!-- Pickup Pin -->
+        <circle cx="272" cy="204" r="10" fill="#005C55"></circle>
+        <circle cx="272" cy="204" r="4" fill="#FFFFFF"></circle>
+        <!-- Captain Live Position -->
+        <circle cx="118" cy="112" r="16" fill="#FEA619" fill-opacity="0.28"></circle>
+        <circle cx="118" cy="112" r="10" fill="#F59E0B"></circle>
+        <circle cx="118" cy="112" r="4" fill="#181C1C"></circle>
+      </svg>
+
+      <!-- Floating Top Navigation Controls -->
+      <header class="absolute top-gutter-lg left-gutter-lg right-gutter-lg z-20 flex items-center justify-between gap-gutter-md">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Live Arrival ETA Pill -->
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">two_wheeler</span>
+            <span id="map-eta-pill" class="font-label text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">Arriving in 2 min</span>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">shield</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Safety</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Recenter Map Button -->
+      <div class="absolute bottom-gutter-xl right-gutter-lg z-20">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Recenter map" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">my_location</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Overlapping Bottom Sheet -->
+    <section class="relative z-30 -mt-gutter-xl flex-1 rounded-t-xl bg-light-surface border-t border-light-outline-variant shadow-[0_-8px_24px_rgba(24,28,28,0.10)] px-gutter-lg pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-md">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-light-outline-variant mx-auto" aria-hidden="true"></div>
+
+      <!-- State Switcher Chips (Preview Matching vs Live Tracking) -->
+      <div class="flex items-center gap-gutter-sm" role="group" aria-label="Ride status state">
+        <!-- COMPONENT: chip-action -->
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-state="tracking" aria-pressed="true" type="button" class="state-chip inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Captain Assigned</span>
+        </button>
+
+        <!-- COMPONENT: chip-action-unselected -->
+        <button data-component-id="chip-action-unselected" data-component-type="chip" data-component-variant="filter" data-state="matching" aria-pressed="false" type="button" class="state-chip inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Matching...</span>
+        </button>
+      </div>
+
+      <!-- PANEL 1: Driver Matching State (Hidden by default) -->
+      <div id="matching-panel" hidden class="flex flex-col gap-gutter-md">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">radar</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Finding your Bike Taxi</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Notifying 6 nearby captains around Indiranagar Metro</p>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+            <div class="w-2/3 h-full rounded-full bg-light-primary"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Estimated fare • ₹49 (UPI)</span>
+            <button id="cancel-search-btn" type="button" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel Search</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- PANEL 2: Captain Assigned & Live Tracking (Default) -->
+      <div id="tracking-panel" class="flex flex-col gap-gutter-md">
+
+        <!-- Arrival Header & 4-Digit Start OTP -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="min-w-0">
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Captain is on the way</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">450 m away • Arrives at 10:18 AM</p>
+          </div>
+
+          <!-- Start Ride OTP Badge -->
+          <div class="flex flex-col items-center px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container shrink-0">
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Ride PIN</span>
+            <span class="font-mono text-title-lg tabular-nums" data-design-text-token="title-lg">4829</span>
+          </div>
+        </div>
+
+        <!-- Captain & Vehicle Details Card -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBmZRTEosS6ZQ1tbr_dwk-iwUGVbIB603haEaEd38w-VgGGZ8qhQDi4UUtjR7nKOQ0idm4D-tDaRR5eo1mN6AMYRZIKFizhoKLNF9ltSt_tsMnisi1YNd-dBhyUQdmwcrJ24-d5bIJBdCelG1nklc9Cmhn98ct7NubN5zn2vTNdMm0K3AzrpxeIgRfZqPYNy9mAwLodqoENTLPVqIamETNfitcX6R1dIEvd6Ci61srEK83rr3JYQ" alt="Captain Arjun Sharma" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="cebdbeea2ede9e63===../../images/captain_arjun.jpg">
+            <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Arjun Sharma</h2>
+                  <span class="inline-flex items-center gap-0.5 px-gutter-sm py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[14px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>4.9
+                  </span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Honda Activa 6G • White</p>
+                <span class="px-gutter-sm py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">KA 03 JP 4821</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Captain Actions -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">call</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Call Captain</span>
+            </button>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">chat</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Message</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Trip Route & Fare Summary -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <div class="flex flex-col items-center gap-gutter-xs shrink-0" aria-hidden="true">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-primary"></span>
+              <span class="w-0.5 h-4 bg-light-outline-variant"></span>
+              <span class="w-2.5 h-2.5 rounded-sm bg-accent"></span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+              <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Indiranagar Metro Station</p>
+              <p class="font-body text-body-md text-light-on-surface-variant truncate" data-design-text-token="body-md">Koramangala 4th Block, BDA</p>
+            </div>
+          </div>
+
+          <div class="h-px bg-light-surface-container"></div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">account_balance_wallet</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Bike Taxi • UPI (GPay)</span>
+            </div>
+            <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">₹49</span>
+          </div>
+        </article>
+
+        <!-- Bottom Primary & Secondary Actions -->
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+          <button type="button" class="col-span-1 inline-flex items-center justify-center px-gutter-md py-gutter-md rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="col-span-2 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.99] transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share_location</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Share Live Trip</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const stateChips = document.querySelectorAll('.state-chip');
+      const trackingPanel = document.getElementById('tracking-panel');
+      const matchingPanel = document.getElementById('matching-panel');
+      const mapEtaPill = document.getElementById('map-eta-pill');
+      const cancelSearchBtn = document.getElementById('cancel-search-btn');
+
+      function setState(state) {
+        stateChips.forEach((c) => {
+          const isTarget = c.getAttribute('data-state') === state;
+          c.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+          if (isTarget) {
+            c.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+            c.classList.add('bg-light-primary', 'text-light-on-primary');
+          } else {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+          }
+        });
+
+        if (state === 'matching') {
+          trackingPanel.hidden = true;
+          matchingPanel.hidden = false;
+          mapEtaPill.textContent = 'Searching nearby...';
+        } else {
+          matchingPanel.hidden = true;
+          trackingPanel.hidden = false;
+          mapEtaPill.textContent = 'Arriving in 2 min';
+        }
+      }
+
+      stateChips.forEach((chip) => {
+        chip.addEventListener('click', () => setState(chip.getAttribute('data-state')));
+      });
+
+      cancelSearchBtn.addEventListener('click', () => setState('tracking'));
+    })();
+  </script>
+
+
+</body></html>

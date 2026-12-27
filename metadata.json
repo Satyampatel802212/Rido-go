@@ -1,0 +1,6 @@
+{
+  "name": "Rapido Go",
+  "description": "Fast bike taxi and cab ride booking with live captain tracking, interactive route planning, and instant fare receipts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
